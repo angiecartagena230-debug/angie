@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marie Curie • Ciencia, Luz y Legado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de progreso de lectura -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scroll-progress"></div>
+  </div>
+
+  <!-- Menu -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo"> Marie Curie</div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+      <nav id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#biografia">Biografía</a></li>
+          <li><a href="#logros">Logros</a></li>
+          <li><a href="#caracteristicas">Características</a></li>
+          <li><a href="#elementos">Polonio vs. Radio</a></li>
+          <li><a href="#galeria">Galería</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Vista Principal -->
+  <section class="hero">
+    <canvas id="hero-particles-canvas" class="hero-particles-canvas"></canvas>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="hero-badge">1867 – 1934 • Pionera de la Radiactividad</span>
+      <h1>Marie Skłodowska-Curie</h1>
+      <p>La mente brillante que iluminó la física y la química moderna, rompiendo barreras históricas y convirtiéndose en la primera persona en ganar dos Premios Nobel en distintas ciencias.</p>
+      <div class="hero-buttons">
+        <a href="#biografia" class="btn-primary">Explorar historia</a>
+        <button id="random-quote-btn" class="btn-secondary">✨ Frase inspiradora</button>
+      </div>
+      <div id="quote-banner" class="quote-banner hidden"></div>
+    </div>
+  </section>
+
+  <!--Biografía-->
+  <section id="biografia" class="section">
+    <div class="container">
+      <h2 class="section-title"><span>📜</span> Biografía</h2>
+      <p class="section-subtitle">Haz clic en cada etapa para recorrer los momentos clave de su vida</p>
+
+      <div class="timeline-controls" id="timeline-controls">
+        <button class="timeline-btn active" data-stage="0">1867 • Polonia</button>
+        <button class="timeline-btn" data-stage="1">1891 • La Sorbona</button>
+        <button class="timeline-btn" data-stage="2">1898 • Descubrimientos</button>
+        <button class="timeline-btn" data-stage="3">1914 • Petites Curies</button>
+      </div>
+
+      <div class="bio-showcase" id="bio-showcase"></div>
+    </div>
+  </section>
+
+  <!--Logros-->
+  <section id="logros" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title"><span>🏆</span> Principales Logros</h2>
+      <div class="cards-container" id="cards-container">
+      </div>
+    </div>
+  </section>
+
+  <!--Características-->
+  <section id="caracteristicas" class="section">
+    <div class="container">
+      <h2 class="section-title"><span>💜</span> Características y Personalidad</h2>
+      <p class="section-subtitle">Toca cada tarjeta para descubrir cómo era Marie fuera y dentro del laboratorio</p>
+
+      <div class="traits-grid" id="traits-grid"></div>
+    </div>
+  </section>
+
+  <!--Polonio vs. Radio -->
+  <section id="elementos" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title"><span>🔬</span> Polonio vs. Radio</h2>
+      <p class="section-subtitle">Compara los dos elementos radiactivos que Marie y Pierre Curie aislaron</p>
+
+      <div class="comparator-tabs">
+        <button class="tab-btn active" data-element="polonio">Polonio (Po - 84)</button>
+        <button class="tab-btn" data-element="radio">Radio (Ra - 88)</button>
+        <button class="tab-btn" data-element="comparar">⚡ Vista Comparativa</button>
+      </div>
+
+      <div class="element-display" id="element-display"></div>
+    </div>
+  </section>
+
+  <!--Galería de Fotos con Lightbox -->
+  <section id="galeria" class="section">
+    <div class="container">
+      <h2 class="section-title"><span>🖼️</span> Galería Histórica</h2>
+
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar">&times;</button>
+    <button class="lightbox-nav prev" id="lightbox-prev" aria-label="Anterior">&#10094;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Fotografía ampliada de Marie Curie">
+      <div class="lightbox-caption">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+    <button class="lightbox-nav next" id="lightbox-next" aria-label="Siguiente">&#10095;</button>
+  </div>
+
+  <!-- Cuaderno de Laboratorio Secreto -->
+  <section id="cuaderno" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title"><span>📓</span> Cuaderno altamente radiactivo</h2>
+      <p class="section-subtitle"> Ilumina las notas ocultas de Marie</p>
+
+      <div class="notebook-wrapper" id="notebook-wrapper">
+        <div class="notebook-base-layer">
+          <div class="notebook-header">
+            <span> cuaderno de notas • parís</span>
+            <span>muestra: pechblenda / radiactividad</span>
+          </div>
+          <p class="notebook-hint">Algunas anotaciones están atenuadas a simple vista. Ilumínalas con el haz de luz.</p>
+          <div class="notebook-notes" id="notebook-notes"></div>
+        </div>
+
+        <div class="notebook-uv-layer" id="notebook-uv-layer" aria-hidden="true">
+          <div class="notebook-header uv-header">
+            <span>✨ lectura revelada</span>
+            <span>elementos: ⁸⁴po • ⁸⁸ra</span>
+          </div>
+          <p class="notebook-hint uv-hint">Notas ocultas reveladas bajo el haz de luz:</p>
+          <div class="notebook-notes uv-notes" id="notebook-uv-notes"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <p>Tributo Interactivo a Marie Curie • Ciencia, Pasión y Perseverancia 💜</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
